@@ -1,0 +1,16 @@
+{
+  "name": "restoflow",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Self-hosted, offline-first restaurant management platform",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,green \"npm run dev -w @restoflow/web\" \"npm run dev -w @restoflow/api\"",
+    "dev:web": "npm run dev -w @restoflow/web",
+    "dev:api": "npm run dev -w @restoflow/api",
+    "build": "npm run build -w @restoflow/shared && npm run build -w @restoflow/api && npm run build -w @restoflow/web",
+    "typecheck": "npm run typecheck -w @restoflow/shared && npm run typecheck -w @restoflow/api && npm run typecheck -w @restoflow/web"
+  },
+  "devDependencies": { "concurrently": "^9.1.2", "typescript": "^5.7.3" },
+  "engines": { "node": ">=22" }
+}
